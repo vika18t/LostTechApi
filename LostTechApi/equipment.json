@@ -1,0 +1,82 @@
+[
+  {
+    "Id": 1,
+    "Title": "HTC Vive Focus 3",
+    "Category": "VR",
+    "SerialNumber": "VR-101",
+    "PricePerDay": 1350,
+    "IsRented": false,
+    "Renter": "",
+    "RentalDays": 0
+  },
+  {
+    "Id": 2,
+    "Title": "Nintendo Switch OLED",
+    "Category": "Консоли",
+    "SerialNumber": "NS-201",
+    "PricePerDay": 600,
+    "IsRented": true,
+    "Renter": "Кузнецов Артём",
+    "RentalDays": 4
+  },
+  {
+    "Id": 3,
+    "Title": "Autel EVO Lite+",
+    "Category": "Дроны",
+    "SerialNumber": "DR-301",
+    "PricePerDay": 1700,
+    "IsRented": false,
+    "Renter": "",
+    "RentalDays": 0
+  },
+  {
+    "Id": 4,
+    "Title": "Canon EOS R50",
+    "Category": "Камеры",
+    "SerialNumber": "CAM-401",
+    "PricePerDay": 1050,
+    "IsRented": true,
+    "Renter": "Морозова Елена",
+    "RentalDays": 7
+  },
+  {
+    "Id": 5,
+    "Title": "ASUS ROG Strix G16",
+    "Category": "Ноутбуки",
+    "SerialNumber": "NB-501",
+    "PricePerDay": 1450,
+    "IsRented": false,
+    "Renter": "",
+    "RentalDays": 0
+  },
+  {
+    "Id": 6,
+    "Title": "BenQ MH733",
+    "Category": "Проекторы",
+    "SerialNumber": "PR-601",
+    "PricePerDay": 750,
+    "IsRented": false,
+    "Renter": "",
+    "RentalDays": 0
+  },
+  {
+    "Id": 7,
+    "Title": "Steam Deck OLED",
+    "Category": "Консоли",
+    "SerialNumber": "SD-701",
+    "PricePerDay": 850,
+    "IsRented": true,
+    "Renter": "Волков Дмитрий",
+    "RentalDays": 2
+  },
+  {
+    "Id": 8,
+    "Title": "Insta360 X4",
+    "Category": "Камеры",
+    "SerialNumber": "CAM-801",
+    "PricePerDay": 800,
+    "IsRented": false,
+    "Renter": "",
+    "RentalDays": 0
+  }
+]
