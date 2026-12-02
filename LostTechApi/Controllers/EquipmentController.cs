@@ -121,7 +121,7 @@ namespace LostTechApi.Controllers
             if (item == null) 
                 return NotFound(ApiResponse<Equipment>.Fail("Оборудование не найдено"));
             if (item.IsRented) 
-                return Conflict(ApiResponse<Equipment>.Fail("Нельзя изменить выданное устройство"));
+                return Conflict(ApiResponse<Equipment>.Fail("Нельзя изменить выданное устройство."));
 
             if (string.IsNullOrWhiteSpace(updated.Title)
                 || string.IsNullOrWhiteSpace(updated.Category)
