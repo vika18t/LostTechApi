@@ -1,30 +1,10 @@
 [
   {
-    "Id": 1,
-    "Title": "HTC Vive Focus 3",
-    "Category": "VR",
-    "SerialNumber": "VR-101",
-    "PricePerDay": 1350,
-    "IsRented": false,
-    "Renter": "",
-    "RentalDays": 0
-  },
-  {
     "Id": 2,
     "Title": "Nintendo Switch OLED",
-    "Category": "Консоли",
+    "Category": "\u041A\u043E\u043D\u0441\u043E\u043B\u0438",
     "SerialNumber": "NS-201",
     "PricePerDay": 600,
-    "IsRented": true,
-    "Renter": "Кузнецов Артём",
-    "RentalDays": 4
-  },
-  {
-    "Id": 3,
-    "Title": "Autel EVO Lite+",
-    "Category": "Дроны",
-    "SerialNumber": "DR-301",
-    "PricePerDay": 1700,
     "IsRented": false,
     "Renter": "",
     "RentalDays": 0
@@ -32,17 +12,17 @@
   {
     "Id": 4,
     "Title": "Canon EOS R50",
-    "Category": "Камеры",
+    "Category": "\u041A\u0430\u043C\u0435\u0440\u044B",
     "SerialNumber": "CAM-401",
     "PricePerDay": 1050,
-    "IsRented": true,
-    "Renter": "Морозова Елена",
-    "RentalDays": 7
+    "IsRented": false,
+    "Renter": "",
+    "RentalDays": 0
   },
   {
     "Id": 5,
     "Title": "ASUS ROG Strix G16",
-    "Category": "Ноутбуки",
+    "Category": "\u041D\u043E\u0443\u0442\u0431\u0443\u043A\u0438",
     "SerialNumber": "NB-501",
     "PricePerDay": 1450,
     "IsRented": false,
@@ -52,7 +32,7 @@
   {
     "Id": 6,
     "Title": "BenQ MH733",
-    "Category": "Проекторы",
+    "Category": "\u041F\u0440\u043E\u0435\u043A\u0442\u043E\u0440\u044B",
     "SerialNumber": "PR-601",
     "PricePerDay": 750,
     "IsRented": false,
@@ -62,19 +42,29 @@
   {
     "Id": 7,
     "Title": "Steam Deck OLED",
-    "Category": "Консоли",
+    "Category": "\u041A\u043E\u043D\u0441\u043E\u043B\u0438",
     "SerialNumber": "SD-701",
     "PricePerDay": 850,
-    "IsRented": true,
-    "Renter": "Волков Дмитрий",
-    "RentalDays": 2
+    "IsRented": false,
+    "Renter": "",
+    "RentalDays": 0
   },
   {
     "Id": 8,
     "Title": "Insta360 X4",
-    "Category": "Камеры",
+    "Category": "\u041A\u0430\u043C\u0435\u0440\u044B",
     "SerialNumber": "CAM-801",
     "PricePerDay": 800,
+    "IsRented": false,
+    "Renter": "",
+    "RentalDays": 0
+  },
+  {
+    "Id": 9,
+    "Title": "Nintendo Switch OLED",
+    "Category": "\u041A\u043E\u043D\u0441\u043E\u043B\u0438",
+    "SerialNumber": "NS-001",
+    "PricePerDay": 650,
     "IsRented": false,
     "Renter": "",
     "RentalDays": 0
