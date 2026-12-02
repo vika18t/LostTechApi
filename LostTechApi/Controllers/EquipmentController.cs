@@ -13,7 +13,11 @@ namespace LostTechApi.Controllers
         [HttpGet]
         public IActionResult GetAll()
         {
-            return Ok(EquipmentStorage.Load());
+    
+            var items = EquipmentStorage.Load();
+       
+            return Ok(ApiResponse<List<Equipment>>.Ok(
+                items, "Список оборудования получен"));
         }
 
 
@@ -21,23 +25,25 @@ namespace LostTechApi.Controllers
         public IActionResult GetById(int id)
         {
             var item = EquipmentStorage.Load().FirstOrDefault(x => x.Id == id);
-            if (item == null) return NotFound();
-            return Ok(item);
-        }
+            if (item == null)
+                return NotFound(ApiResponse<Equipment>.Fail("Оборудование не найдено"));
+         
+            return Ok(ApiResponse<Equipment>.Ok(item, "Оборудование найдено"));
 
+        }
 
         [HttpGet("available")]
         public IActionResult GetAvailable()
         {
             var items = EquipmentStorage.Load().Where(x => !x.IsRented).ToList();
-            return Ok(items);
+            return Ok(ApiResponse<List<Equipment>>.Ok(items, "Cвободное оборудование получено"));
         }
 
         [HttpGet("rented")]
         public IActionResult GetRented()
         {
             var items = EquipmentStorage.Load().Where(x => x.IsRented).ToList();
-            return Ok(items);
+            return Ok(ApiResponse<List<Equipment>>.Ok(items, "Выданное оборудование получено"));
         }
 
         [HttpGet("search")]
@@ -46,28 +52,29 @@ namespace LostTechApi.Controllers
             var items = EquipmentStorage.Load();
             if (!string.IsNullOrWhiteSpace(category))
                 items = items.Where(x => x.Category.Equals(category, StringComparison.OrdinalIgnoreCase)).ToList();
-            return Ok(items);
+            return Ok(ApiResponse<List<Equipment>>.Ok(items, "Поиск выполнен"));
         }
 
         [HttpGet("filter")]
         public IActionResult Filter([FromQuery] decimal maxPrice)
         {
             var items = EquipmentStorage.Load().Where(x => !x.IsRented && x.PricePerDay <= maxPrice).ToList();
-            return Ok(items);
+            return Ok(ApiResponse<List<Equipment>>.Ok(items, "Фильтрация выполнена"));
         }
 
         [HttpGet("statistics")]
         public IActionResult GetStatistics()
         {
-            var items = EquipmentStorage.Load();
-            var total = items.Count;
-            var available = items.Count(x => !x.IsRented);
-            var rented = items.Count(x => x.IsRented);
-            var avgPrice = total == 0 ? 0 : items.Average(x => x.PricePerDay);
-            var mostExpensiveFree = items.Where(x => !x.IsRented).OrderByDescending(x => x.PricePerDay).FirstOrDefault()?.Title;
-            var totalRentCost = items.Where(x => x.IsRented).Sum(x => x.PricePerDay * x.RentalDays);
+            var equipment = EquipmentStorage.Load();
 
-            return Ok(new
+            var total = equipment.Count;
+            var available = equipment.Count(x => !x.IsRented);
+            var rented = equipment.Count(x => x.IsRented);
+            var avgPrice = total == 0 ? 0 : equipment.Average(x => x.PricePerDay);
+            var mostExpensiveFree = equipment.Where(x => !x.IsRented).OrderByDescending(x => x.PricePerDay).FirstOrDefault()?.Title;
+            var totalRentCost = equipment.Where(x => x.IsRented).Sum(x => x.PricePerDay * x.RentalDays);
+
+            var stats = new
             {
                 TotalCount = total,
                 AvailableCount = available,
@@ -75,7 +82,8 @@ namespace LostTechApi.Controllers
                 AveragePrice = avgPrice,
                 MostExpensiveAvailable = mostExpensiveFree,
                 TotalRentalCost = totalRentCost
-            });
+            };
+            return Ok(ApiResponse<object>.Ok(stats,"Статистика получена"));
         }
 
         [HttpPost]
@@ -85,13 +93,13 @@ namespace LostTechApi.Controllers
                 || string.IsNullOrWhiteSpace(item.Category)
                 || string.IsNullOrWhiteSpace(item.SerialNumber)
                 || item.PricePerDay <= 0)
-                return BadRequest("Некорректные данные");
+                return BadRequest(ApiResponse<Equipment>.Fail("Некорректные данные"));
 
             var items = EquipmentStorage.Load();
 
             if (items.Any(x => x.SerialNumber.Equals(item.SerialNumber,
                     StringComparison.OrdinalIgnoreCase)))
-                return Conflict("Серийный номер уже существует");
+                return Conflict(ApiResponse<Equipment>.Fail("Серийный номер уже существует"));
 
             item.Id = items.Count == 0 ? 1 : items.Max(x => x.Id) + 1;
             item.IsRented = false;
@@ -101,7 +109,8 @@ namespace LostTechApi.Controllers
             items.Add(item);
             EquipmentStorage.Save(items);
 
-            return Created($"/api/equipment/{item.Id}", item);
+            return Created($"/api/equipment/{item.Id}",
+            ApiResponse<Equipment>.Ok(item, "Оборудование добавлено"));
         }
 
         [HttpPut("{id:int}")]
@@ -109,18 +118,19 @@ namespace LostTechApi.Controllers
         {
             var items = EquipmentStorage.Load();
             var item = items.FirstOrDefault(x => x.Id == id);
-            if (item == null) return NotFound();
-            if (item.IsRented) return Conflict("Устройство выдано, изменение запрещено");
+            if (item == null) 
+                return NotFound(ApiResponse<Equipment>.Fail("Оборудование не найдено"));
+            if (item.IsRented) 
+                return Conflict(ApiResponse<Equipment>.Fail("Нельзя изменить выданное устройство"));
 
             if (string.IsNullOrWhiteSpace(updated.Title)
                 || string.IsNullOrWhiteSpace(updated.Category)
                 || string.IsNullOrWhiteSpace(updated.SerialNumber)
                 || updated.PricePerDay <= 0)
-                return BadRequest("Некорректные данные");
+                return BadRequest(ApiResponse<Equipment>.Fail("Некорректныен данные"));
 
-            if (items.Any(x => x.Id != id && x.SerialNumber.Equals(updated.SerialNumber,
-                    StringComparison.OrdinalIgnoreCase)))
-                return Conflict("Серийный номер уже существует");
+            if (items.Any(x => x.Id != id && x.SerialNumber.Equals(updated.SerialNumber,StringComparison.OrdinalIgnoreCase)))
+                return Conflict(ApiResponse<Equipment>.Fail("Серийный номер уже используется"));
 
             item.Title = updated.Title;
             item.Category = updated.Category;
@@ -128,7 +138,9 @@ namespace LostTechApi.Controllers
             item.PricePerDay = updated.PricePerDay;
 
             EquipmentStorage.Save(items);
-            return Ok(item);
+
+            return Ok(ApiResponse<Equipment>.Ok(item, "Оборудование обновлено"));
+
         }
 
         [HttpDelete("{id:int}")]
@@ -136,12 +148,21 @@ namespace LostTechApi.Controllers
         {
             var items = EquipmentStorage.Load();
             var item = items.FirstOrDefault(x => x.Id == id);
-            if (item == null) return NotFound();
-            if (item.IsRented) return Conflict("Устройство выдано, удаление запрещено");
+            if (item == null)
+                return NotFound(ApiResponse<object>.Fail("Оборудование не найдено"));
+            if (item.IsRented) 
+                return Conflict(ApiResponse<object>.Fail("Нельзя удалить выданное устройство"));
 
             items.Remove(item);
             EquipmentStorage.Save(items);
-            return NoContent();
+            return Ok(new ApiResponse<object>
+            {
+                Success = true,
+                Message = "Оборудование удалено",
+                Data = null
+            });
+
+
         }
 
         [HttpPost("{id:int}/rent")]
@@ -149,25 +170,28 @@ namespace LostTechApi.Controllers
         {
             var items = EquipmentStorage.Load();
             var item = items.FirstOrDefault(x => x.Id == id);
-            if (item == null) return NotFound();
-            if (item.IsRented) return Conflict("Устройство уже выдано");
+            if (item == null) 
+                return NotFound(ApiResponse<object>.Fail("Оборудование не найдено"));
+            if (item.IsRented) 
+                return Conflict(ApiResponse<object>.Fail("Устройство уже выдано"));
 
             if (string.IsNullOrWhiteSpace(request.Renter)
                 || request.Days < 1 || request.Days > 30)
-                return BadRequest("Некорректные данные аренды");
+                return BadRequest(ApiResponse<object>.Fail("Некорректные данные аренды"));
 
             item.IsRented = true;
             item.Renter = request.Renter;
             item.RentalDays = request.Days;
             EquipmentStorage.Save(items);
 
-            return Ok(new
+            var rentData = new
             {
                 Title = item.Title,
                 Renter = item.Renter,
                 Days = item.RentalDays,
                 TotalCost = item.PricePerDay * item.RentalDays
-            });
+            };
+            return Ok(ApiResponse<Equipment>.Ok(item, "Оборудование выдано"));
         }
 
         [HttpPost("{id:int}/return")]
@@ -175,15 +199,23 @@ namespace LostTechApi.Controllers
         {
             var items = EquipmentStorage.Load();
             var item = items.FirstOrDefault(x => x.Id == id);
-            if (item == null) return NotFound();
-            if (!item.IsRented) return Conflict("Устройство уже свободно");
+            if (item == null)
+                return NotFound(ApiResponse<object>.Fail("Оборудование не найдено"));
+            if (!item.IsRented)
+                return Conflict(ApiResponse<object>.Fail("Устройство уже свободно"));
 
             item.IsRented = false;
             item.Renter = "";
             item.RentalDays = 0;
             EquipmentStorage.Save(items);
 
-            return Ok(new { Message = "Устройство успешно возвращено" });
+            return Ok(new ApiResponse<object>
+            {
+                Success = true,
+                Message = "Устройство успешно возвращено",
+                Data = null
+            });
+
         }
     }
 }

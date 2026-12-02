@@ -1,10 +1,10 @@
 [
   {
     "Id": 2,
-    "Title": "Nintendo Switch OLED",
-    "Category": "\u041A\u043E\u043D\u0441\u043E\u043B\u0438",
-    "SerialNumber": "NS-201",
-    "PricePerDay": 600,
+    "Title": "HTC Vive Focus 3 Pro",
+    "Category": "VR",
+    "SerialNumber": "VR-101",
+    "PricePerDay": 1400,
     "IsRented": false,
     "Renter": "",
     "RentalDays": 0
@@ -60,11 +60,11 @@
     "RentalDays": 0
   },
   {
-    "Id": 9,
-    "Title": "Nintendo Switch OLED",
+    "Id": 10,
+    "Title": "Nintendo Switch",
     "Category": "\u041A\u043E\u043D\u0441\u043E\u043B\u0438",
-    "SerialNumber": "NS-001",
-    "PricePerDay": 650,
+    "SerialNumber": "NS-2",
+    "PricePerDay": 600,
     "IsRented": false,
     "Renter": "",
     "RentalDays": 0
